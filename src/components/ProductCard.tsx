@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   Badge,
+  Card,
   Rating,
   Price,
   Button,
@@ -31,7 +32,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
   const isOnSale = originalPrice !== undefined && originalPrice > price;
 
   return (
-    <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+    <Card>
       <Link to={`/product/${id}`} className="block">
         <div className="relative">
           <img src={image} alt={name} className="w-full h-64 object-cover" />
@@ -66,7 +67,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
           </Button>
         </div>
       </div>
-    </div>
+    </Card>
   );
 };
 
